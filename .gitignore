@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.env
+# the dataset and its derived arrays are large; prepare_data.py rebuilds them
+work/
