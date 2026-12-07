@@ -1,0 +1,13 @@
+-- hnsw.max_scan_tuples=100000;hnsw.ef_search=40;hnsw.iterative_scan=relaxed_order
+Limit  (cost=899.39..3261.88 rows=10 width=12) (actual time=29.312..109.650 rows=10.00 loops=1)
+  Buffers: shared hit=15332 read=7349
+  ->  Index Scan using items_ann on items  (cost=899.39..1125915.41 rows=4762 width=12) (actual time=29.311..109.644 rows=10.00 loops=1)
+        Order By: (embedding <=> '[...1536 values...]'::vector)
+        Filter: (tenant_id = '3'::smallint)
+        Rows Removed by Filter: 1470
+        Index Searches: 1
+        Buffers: shared hit=15332 read=7349
+Planning:
+  Buffers: shared hit=96 read=11
+Planning Time: 0.425 ms
+Execution Time: 110.268 ms

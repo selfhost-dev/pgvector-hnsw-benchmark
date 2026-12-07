@@ -35,7 +35,8 @@ scripts/   data preparation, load, index builds, the benchmark, the CONCURRENTLY
 sql/       the check queries and the ef_search settings demo
 data/      raw_numbers.csv (every benchmark run), builds.csv (every index build), load.csv,
            concurrent_writes.csv, dataset_info.json
-results/   the logs of each phase, the settings demo output, and one EXPLAIN plan per setting
+results/   the logs of each phase and the settings demo output; results/plans/ has one EXPLAIN
+           (ANALYZE, BUFFERS) plan per setting, with the query vector shortened
 tests/     tests for the recall, percentile and exact top-k helpers
 ```
 

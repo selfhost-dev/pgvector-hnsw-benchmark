@@ -1,0 +1,10 @@
+Limit  (cost=899.39..955.70 rows=50 width=12) (actual time=7.333..25.143 rows=40.00 loops=1)
+  Buffers: shared hit=866 read=562
+  ->  Index Scan using items_ann on items  (cost=899.39..1125903.50 rows=999000 width=12) (actual time=7.332..25.134 rows=40.00 loops=1)
+        Order By: (embedding <=> '[...1536 values...]'::vector)
+        Index Searches: 1
+        Buffers: shared hit=866 read=562
+Planning:
+  Buffers: shared hit=88 read=11
+Planning Time: 0.455 ms
+Execution Time: 25.181 ms

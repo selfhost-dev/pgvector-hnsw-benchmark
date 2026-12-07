@@ -1,0 +1,12 @@
+Limit  (cost=899.39..1122.41 rows=10 width=12) (actual time=3.795..4.059 rows=1.00 loops=1)
+  Buffers: shared hit=928 read=344
+  ->  Index Scan using items_ann on items  (cost=899.39..1126029.62 rows=50450 width=12) (actual time=3.794..4.058 rows=1.00 loops=1)
+        Order By: (embedding <=> '[...1536 values...]'::vector)
+        Filter: (tenant_id = '2'::smallint)
+        Rows Removed by Filter: 39
+        Index Searches: 1
+        Buffers: shared hit=928 read=344
+Planning:
+  Buffers: shared hit=100 read=7
+Planning Time: 0.409 ms
+Execution Time: 4.094 ms

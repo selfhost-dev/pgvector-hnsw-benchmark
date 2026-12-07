@@ -1,0 +1,15 @@
+-- hnsw.ef_search=100;hnsw.iterative_scan=off
+Limit  (cost=3378.69..3378.71 rows=10 width=12) (actual time=108.198..108.200 rows=10.00 loops=1)
+  Buffers: shared hit=11151 read=12598
+  ->  Sort  (cost=3378.69..3391.18 rows=4995 width=12) (actual time=108.197..108.198 rows=10.00 loops=1)
+        Sort Key: ((embedding <=> '[...1536 values...]'::vector))
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=11151 read=12598
+        ->  Index Scan using items_tenant_id on items  (cost=0.42..3270.75 rows=4995 width=12) (actual time=0.895..107.310 rows=5056.00 loops=1)
+              Index Cond: (tenant_id = '3'::smallint)
+              Index Searches: 1
+              Buffers: shared hit=11148 read=12598
+Planning:
+  Buffers: shared hit=101 read=7
+Planning Time: 0.822 ms
+Execution Time: 108.234 ms

@@ -1,0 +1,11 @@
+-- ivfflat.probes=1
+Limit  (cost=1057.49..1068.26 rows=10 width=12) (actual time=123.769..168.538 rows=10.00 loops=1)
+  Buffers: shared hit=1848 read=513
+  ->  Index Scan using items_ann on items  (cost=1057.49..1077077.15 rows=999000 width=12) (actual time=123.768..168.534 rows=10.00 loops=1)
+        Order By: (embedding <=> '[...1536 values...]'::vector)
+        Index Searches: 1
+        Buffers: shared hit=1848 read=513
+Planning:
+  Buffers: shared hit=94 read=5 dirtied=1
+Planning Time: 15.400 ms
+Execution Time: 168.580 ms

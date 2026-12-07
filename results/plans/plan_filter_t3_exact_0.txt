@@ -1,0 +1,19 @@
+-- enable_indexscan=off
+Limit  (cost=3777.35..3777.37 rows=10 width=12) (actual time=86.576..86.579 rows=10.00 loops=1)
+  Buffers: shared hit=15198 read=8551
+  ->  Sort  (cost=3777.35..3789.25 rows=4762 width=12) (actual time=86.575..86.576 rows=10.00 loops=1)
+        Sort Key: ((embedding <=> '[...1536 values...]'::vector))
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=15198 read=8551
+        ->  Bitmap Heap Scan on items  (cost=42.83..3674.44 rows=4762 width=12) (actual time=0.934..85.751 rows=5056.00 loops=1)
+              Recheck Cond: (tenant_id = '3'::smallint)
+              Heap Blocks: exact=3490
+              Buffers: shared hit=15195 read=8551
+              ->  Bitmap Index Scan on items_tenant_id  (cost=0.00..41.64 rows=4762 width=0) (actual time=0.458..0.458 rows=5056.00 loops=1)
+                    Index Cond: (tenant_id = '3'::smallint)
+                    Index Searches: 1
+                    Buffers: shared read=8
+Planning:
+  Buffers: shared hit=96 read=11
+Planning Time: 0.429 ms
+Execution Time: 86.660 ms

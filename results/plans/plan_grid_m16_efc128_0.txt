@@ -1,0 +1,11 @@
+-- hnsw.ef_search=40
+Limit  (cost=899.39..910.65 rows=10 width=12) (actual time=329.139..367.953 rows=10.00 loops=1)
+  Buffers: shared hit=887 read=445
+  ->  Index Scan using items_ann on items  (cost=899.39..1125977.20 rows=999000 width=12) (actual time=329.138..367.949 rows=10.00 loops=1)
+        Order By: (embedding <=> '[...1536 values...]'::vector)
+        Index Searches: 1
+        Buffers: shared hit=887 read=445
+Planning:
+  Buffers: shared hit=93 read=6
+Planning Time: 31.037 ms
+Execution Time: 368.011 ms
