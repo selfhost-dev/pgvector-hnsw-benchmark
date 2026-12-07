@@ -1,0 +1,52 @@
+ALTER INDEX items_ann SET (ef_search = 100);
+psql:sql/ef_search_settings.sql:6: ERROR:  unrecognized parameter "ef_search"
+SET hnsw.ef_search = 100;
+SET
+SHOW hnsw.ef_search;
+ hnsw.ef_search 
+----------------
+ 100
+(1 row)
+
+RESET hnsw.ef_search;
+RESET
+BEGIN;
+BEGIN
+SET LOCAL hnsw.ef_search = 100;
+SET
+SHOW hnsw.ef_search;
+ hnsw.ef_search 
+----------------
+ 100
+(1 row)
+
+COMMIT;
+COMMIT
+SHOW hnsw.ef_search;
+ hnsw.ef_search 
+----------------
+ 40
+(1 row)
+
+ALTER DATABASE postgres SET hnsw.ef_search = 100;
+psql:sql/ef_search_settings.sql:21: ERROR:  must be owner of database postgres
+ALTER ROLE CURRENT_USER SET hnsw.ef_search = 100;
+ALTER ROLE
+SELECT coalesce(d.datname, '(all)') AS database, coalesce(r.rolname, '(all)') AS role, s.setconfig
+FROM pg_db_role_setting s
+LEFT JOIN pg_database d ON d.oid = s.setdatabase
+LEFT JOIN pg_roles r ON r.oid = s.setrole
+WHERE array_to_string(s.setconfig, ',') LIKE '%hnsw%';
+ database | role  |                       setconfig                        
+----------+-------+--------------------------------------------------------
+ (all)    | bench | {default_transaction_read_only=off,hnsw.ef_search=100}
+(1 row)
+
+ALTER DATABASE postgres RESET hnsw.ef_search;
+psql:sql/ef_search_settings.sql:28: ERROR:  must be owner of database postgres
+ALTER ROLE CURRENT_USER RESET hnsw.ef_search;
+ALTER ROLE
+SET hnsw.ef_search = 0;
+psql:sql/ef_search_settings.sql:32: ERROR:  0 is outside the valid range for parameter "hnsw.ef_search" (1 .. 1000)
+SET hnsw.ef_search = 1001;
+psql:sql/ef_search_settings.sql:33: ERROR:  1001 is outside the valid range for parameter "hnsw.ef_search" (1 .. 1000)

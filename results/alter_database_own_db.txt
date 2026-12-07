@@ -1,0 +1,51 @@
+CREATE DATABASE app
+CREATE DATABASE
+CREATE EXTENSION vector
+ERROR:  permission denied to create extension "vector"
+HINT:  Must be superuser to create this extension.
+ALTER DATABASE app SET hnsw.ef_search = 100
+ERROR:  permission denied to set parameter "hnsw.ef_search"
+SHOW hnsw.ef_search
+ERROR:  unrecognized configuration parameter "hnsw.ef_search"
+DROP DATABASE app
+DROP DATABASE
+ALTER ROLE CURRENT_USER IN DATABASE postgres SET hnsw.ef_search = 100
+ERROR:  permission denied to set parameter "hnsw.ef_search"
+SHOW hnsw.ef_search
+ERROR:  unrecognized configuration parameter "hnsw.ef_search"
+ALTER ROLE CURRENT_USER IN DATABASE postgres RESET hnsw.ef_search
+ERROR:  permission denied to set parameter "hnsw.ef_search"
+SELECT '[1,2]'::vector
+ vector 
+--------
+ [1,2]
+(1 row)
+
+ALTER ROLE CURRENT_USER IN DATABASE postgres SET hnsw.ef_search = 100
+ALTER ROLE
+SHOW hnsw.ef_search
+ hnsw.ef_search 
+----------------
+ 40
+(1 row)
+
+SELECT 1
+ ?column? 
+----------
+        1
+(1 row)
+
+SHOW hnsw.ef_search
+ hnsw.ef_search 
+----------------
+ 100
+(1 row)
+
+SELECT '[1,2]'::vector
+ vector 
+--------
+ [1,2]
+(1 row)
+
+ALTER ROLE CURRENT_USER IN DATABASE postgres RESET hnsw.ef_search
+ALTER ROLE

@@ -1,0 +1,25 @@
+CREATE INDEX items_ann ON items USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops) WITH (m = 16, ef_construction = 64) {'maintenance_work_mem': '7500MB', 'max_parallel_maintenance_workers': '2', 'max_worker_processes': '8', 'shared_buffers': '4GB'}
+progress ('building index: loading tuples', 95104, 0, 605, 6451)
+progress ('building index: loading tuples', 178437, 0, 1131, 6451)
+progress ('building index: loading tuples', 257043, 0, 1631, 6451)
+progress ('building index: loading tuples', 332858, 0, 2115, 6451)
+progress ('building index: loading tuples', 406203, 0, 2592, 6451)
+progress ('building index: loading tuples', 477405, 0, 3044, 6451)
+progress ('building index: loading tuples', 547259, 0, 3488, 6451)
+progress ('building index: loading tuples', 616268, 0, 3923, 6451)
+progress ('building index: loading tuples', 685463, 0, 4363, 6451)
+progress ('building index: loading tuples', 754014, 0, 4804, 6451)
+progress ('building index: loading tuples', 822600, 0, 5239, 6451)
+progress ('building index: loading tuples', 891020, 0, 5681, 6451)
+progress ('building index: loading tuples', 958229, 0, 6104, 6451)
+progress ('building index: loading tuples', 999000, 0, 6451, 6451)
+progress ('building index: loading tuples', 999000, 0, 6451, 6451)
+progress ('building index: loading tuples', 999000, 0, 6451, 6451)
+progress ('building index: loading tuples', 999000, 0, 6451, 6451)
+{'ts': '2026-12-07T14:11:24+00:00', 'label': 'halfvec', 'sql': 'CREATE INDEX items_ann ON items USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops) WITH (m = 16, ef_construction = 64)', 'maintenance_work_mem': '7500MB', 'parallel_workers_setting': '2', 'shared_buffers': '4GB', 'outcome': 'ok', 'build_s': 514.4, 'index_bytes': 4091912192, 'last_progress': 'building index: loading tuples 999000/0 tuples', 'notices': ''}
+plan index: items_ann
+{'ts': '2026-12-07T14:11:29+00:00', 'label': 'halfvec', 'settings': 'hnsw.ef_search=40', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 1, 'queries_run': 1000, 'recall_at_10': 0.9243, 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 2.12, 'p95_ms': 3.13, 'p99_ms': 4.01, 'qps': 451.2, 'idx_blks_read': 0, 'idx_blks_hit': 977961}
+{'ts': '2026-12-07T14:11:33+00:00', 'label': 'halfvec', 'settings': 'hnsw.ef_search=40', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 8, 'queries_run': 8000, 'recall_at_10': '', 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 3.32, 'p95_ms': 6.86, 'p99_ms': 9.59, 'qps': 2059.3, 'idx_blks_read': 0, 'idx_blks_hit': 7823688}
+plan index: items_ann
+{'ts': '2026-12-07T14:11:40+00:00', 'label': 'halfvec', 'settings': 'hnsw.ef_search=100', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 1, 'queries_run': 1000, 'recall_at_10': 0.9594, 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 3.33, 'p95_ms': 4.78, 'p99_ms': 6.54, 'qps': 291.7, 'idx_blks_read': 0, 'idx_blks_hit': 1876522}
+{'ts': '2026-12-07T14:11:47+00:00', 'label': 'halfvec', 'settings': 'hnsw.ef_search=100', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 8, 'queries_run': 8000, 'recall_at_10': '', 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 6.03, 'p95_ms': 10.75, 'p99_ms': 14.21, 'qps': 1250.9, 'idx_blks_read': 0, 'idx_blks_hit': 15012176}

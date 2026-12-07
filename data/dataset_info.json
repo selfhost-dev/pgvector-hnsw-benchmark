@@ -1,0 +1,22 @@
+{
+  "dataset": "KShivendu/dbpedia-entities-openai-1M",
+  "seed": 20261207,
+  "rows_loaded": 999000,
+  "queries": 1000,
+  "held_out_source_rows": [
+    2732,
+    2768,
+    4224,
+    4237,
+    4325,
+    "..."
+  ],
+  "tenant_rows": {
+    "1": 499727,
+    "2": 50107,
+    "3": 5056,
+    "4": 444110
+  },
+  "norm_min": 0.9999998211860657,
+  "norm_max": 1.0000001192092896
+}

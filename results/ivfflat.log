@@ -1,0 +1,27 @@
+CREATE INDEX items_ann ON items USING ivfflat (embedding vector_cosine_ops) WITH (lists = 1000) {'maintenance_work_mem': '7500MB', 'max_parallel_maintenance_workers': '2', 'max_worker_processes': '8', 'shared_buffers': '4GB'}
+progress ('building index: performing k-means', 0, 0, 0, 0)
+progress ('building index: performing k-means', 0, 0, 0, 0)
+progress ('building index: performing k-means', 0, 0, 0, 0)
+progress ('building index: assigning tuples', 0, 0, 957, 6451)
+progress ('building index: assigning tuples', 0, 0, 2786, 6451)
+progress ('building index: assigning tuples', 0, 0, 4537, 6451)
+progress ('building index: assigning tuples', 0, 0, 6292, 6451)
+progress ('building index: assigning tuples', 0, 0, 6451, 6451)
+progress ('building index: assigning tuples', 0, 0, 6451, 6451)
+progress ('building index: loading tuples', 200494, 999000, 6451, 6451)
+progress ('building index: loading tuples', 330555, 999000, 6451, 6451)
+progress ('building index: loading tuples', 473207, 999000, 6451, 6451)
+progress ('building index: loading tuples', 518069, 999000, 6451, 6451)
+progress ('building index: loading tuples', 638469, 999000, 6451, 6451)
+progress ('building index: loading tuples', 784445, 999000, 6451, 6451)
+progress ('building index: loading tuples', 927782, 999000, 6451, 6451)
+{'ts': '2026-12-07T14:20:00+00:00', 'label': 'ivfflat', 'sql': 'CREATE INDEX items_ann ON items USING ivfflat (embedding vector_cosine_ops) WITH (lists = 1000)', 'maintenance_work_mem': '7500MB', 'parallel_workers_setting': '2', 'shared_buffers': '4GB', 'outcome': 'ok', 'build_s': 491.9, 'index_bytes': 8192008192, 'last_progress': 'building index: loading tuples 927782/999000 tuples', 'notices': ''}
+plan index: items_ann
+{'ts': '2026-12-07T14:20:41+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=1', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 1, 'queries_run': 1000, 'recall_at_10': 0.585, 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 4.08, 'p95_ms': 15.44, 'p99_ms': 51.66, 'qps': 165.2, 'idx_blks_read': 439045, 'idx_blks_hit': 1949524}
+{'ts': '2026-12-07T14:20:50+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=1', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 8, 'queries_run': 8000, 'recall_at_10': '', 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 7.01, 'p95_ms': 16.83, 'p99_ms': 26.12, 'qps': 866.8, 'idx_blks_read': 2742622, 'idx_blks_hit': 16365930}
+plan index: items_ann
+{'ts': '2026-12-07T14:21:56+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=10', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 1, 'queries_run': 1000, 'recall_at_10': 0.9009, 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 25.36, 'p95_ms': 42.02, 'p99_ms': 54.83, 'qps': 37.0, 'idx_blks_read': 4371703, 'idx_blks_hit': 8168919}
+{'ts': '2026-12-07T14:22:54+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=10', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 8, 'queries_run': 8000, 'recall_at_10': '', 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 54.86, 'p95_ms': 91.38, 'p99_ms': 110.77, 'qps': 139.2, 'idx_blks_read': 34222606, 'idx_blks_hit': 66102370}
+plan index: items_ann
+{'ts': '2026-12-07T14:25:54+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=40', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 1, 'queries_run': 1000, 'recall_at_10': 0.9712, 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 86.44, 'p95_ms': 121.98, 'p99_ms': 134.13, 'qps': 11.2, 'idx_blks_read': 14113417, 'idx_blks_hit': 30436285}
+{'ts': '2026-12-07T14:29:13+00:00', 'label': 'ivfflat', 'settings': 'ivfflat.probes=40', 'plan_index': 'items_ann', 'tenant': '', 'limit': 10, 'clients': 8, 'queries_run': 8000, 'recall_at_10': '', 'rows_avg': 10.0, 'rows_min': 10, 'p50_ms': 192.62, 'p95_ms': 290.87, 'p99_ms': 334.41, 'qps': 40.1, 'idx_blks_read': 113977415, 'idx_blks_hit': 242420201}

@@ -1,0 +1,2 @@
+ts,build_s_incl_start,inserts_during_build,insert_errors,insert_p50_ms,insert_p99_ms,insert_max_ms,first_error
+2026-12-07T10:35:05+00:00,994.0,13677,0,1.9,452.57,1910.36,

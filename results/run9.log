@@ -1,0 +1,18 @@
+CREATE INDEX items_ann ON items USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops) WITH (m = 16, ef_construction = 64) {'maintenance_work_mem': '3500MB', 'max_parallel_maintenance_workers': '0', 'max_worker_processes': '8', 'shared_buffers': '4GB'}
+progress ('building index: loading tuples', 40284, 0, 256, 6451)
+progress ('building index: loading tuples', 78611, 0, 500, 6451)
+progress ('building index: loading tuples', 109975, 0, 700, 6451)
+progress ('building index: loading tuples', 139387, 0, 887, 6451)
+progress ('building index: loading tuples', 168455, 0, 1072, 6451)
+progress ('building index: loading tuples', 197728, 0, 1259, 6451)
+progress ('building index: loading tuples', 225676, 0, 1437, 6451)
+progress ('building index: loading tuples', 252550, 0, 1608, 6451)
+progress ('building index: loading tuples', 279111, 0, 1777, 6451)
+progress ('building index: loading tuples', 305303, 0, 1944, 6451)
+progress ('building index: loading tuples', 331476, 0, 2111, 6451)
+progress ('building index: loading tuples', 357751, 0, 2278, 6451)
+progress ('building index: loading tuples', 383034, 0, 2439, 6451)
+progress ('building index: loading tuples', 408281, 0, 2600, 6451)
+{'ts': '2026-12-07T16:03:04+00:00', 'label': 'small_instance_halfvec', 'sql': 'CREATE INDEX items_ann ON items USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops) WITH (m = 16, ef_construction = 64)', 'maintenance_work_mem': '3500MB', 'parallel_workers_setting': '0', 'shared_buffers': '4GB', 'outcome': 'OutOfMemory: out of memory\nDETAIL:  Failed on request of size 8 in memory context "Hnsw build graph context".', 'build_s': 436.6, 'index_bytes': None, 'last_progress': 'building index: loading tuples 408281/0 tuples', 'notices': ''}
+build failed: OutOfMemory: out of memory
+DETAIL:  Failed on request of size 8 in memory context "Hnsw build graph context".
