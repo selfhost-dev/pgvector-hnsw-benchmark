@@ -2,7 +2,11 @@
 # The order the runs were made in. Each phase can be run on its own: scripts/run_all.sh <phase>
 # Needs PGHOST/PGUSER/PGDATABASE in the environment and the password in ~/.pgpass.
 # MWM is the maintenance_work_mem used for every build after the "too small" run.
+# The phases drop and create the items table and its indexes, so they need BENCH_ALLOW_DESTRUCTIVE=1.
+# PY, MWM, WORKERS and WORKER_LIST are trusted operator input: never fill them from untrusted sources.
 set -euo pipefail
+: "${BENCH_ALLOW_DESTRUCTIVE:?set BENCH_ALLOW_DESTRUCTIVE=1 to confirm PG* points at a database used only for this benchmark}"
+export BENCH_ALLOW_DESTRUCTIVE
 cd "$(dirname "$0")/.."
 PY="${PY:-uv run --quiet python}"
 MWM="${MWM:-8GB}"
@@ -47,9 +51,9 @@ phase_filters_t3() {
   # Exact search: no ANN index for the planner to use.
   $PY scripts/bench.py --label filter_t3_exact --tenant 3 --set enable_indexscan=off --expect-no-index 2>&1 | log filters
   # A partial HNSW index for the 0.5% tenant, next to the main one.
-  $PY scripts/build_index.py --label partial_t3 --where "tenant_id = 3" --keep-others --mwm "$MWM" --workers "$WORKERS" 2>&1 | log filters
+  $PY scripts/build_index.py --label partial_t3 --partial-tenant 3 --keep-others --mwm "$MWM" --workers "$WORKERS" 2>&1 | log filters
   $PY scripts/bench.py --label filter_t3_partial --tenant 3 --ef 40 2>&1 | log filters
-  psql -X -c "DROP INDEX items_ann_partial" 2>&1 | log filters
+  psql -X -c "DROP INDEX IF EXISTS items_ann_partial" 2>&1 | log filters
 }
 
 phase_concurrently() {

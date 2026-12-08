@@ -20,6 +20,7 @@ import time
 import numpy as np
 
 from common import DIM, RESULTS, WORK, append_row, connect, percentile_ms, recall_at_k
+from safety import safe_label, set_statement
 
 
 def query_sql(a):
@@ -28,7 +29,7 @@ def query_sql(a):
         order = f"embedding::halfvec({DIM}) <=> %(q)s::halfvec({DIM})"
     else:
         order = "embedding <=> %(q)s"
-    return f"SELECT id FROM items {where}ORDER BY {order} LIMIT {a.limit}"
+    return f"SELECT id FROM items {where}ORDER BY {order} LIMIT {int(a.limit)}"
 
 
 def apply_settings(conn, gucs):
@@ -36,7 +37,7 @@ def apply_settings(conn, gucs):
     # that ignores the tenant value and differs from EXPLAIN. Plan each query with its own values.
     conn.execute("SET plan_cache_mode = force_custom_plan")
     for k, v in gucs.items():
-        conn.execute(f"SET {k} = '{v}'")
+        conn.execute(set_statement(k, v))
 
 
 def run_pass(gucs, a, queries, order):
@@ -135,8 +136,8 @@ def main():
     ap.add_argument("--no-warmup", action="store_true", help="measure the first pass (cold numbers)")
     a = ap.parse_args()
 
-    queries = np.load(WORK / "queries.npy")[: a.queries]
-    truth = np.load(WORK / (f"gt_t{a.tenant}.npy" if a.tenant else "gt_all.npy"))[: a.queries]
+    queries = np.load(WORK / "queries.npy", allow_pickle=False)[: a.queries]
+    truth = np.load(WORK / (f"gt_t{a.tenant}.npy" if a.tenant else "gt_all.npy"), allow_pickle=False)[: a.queries]
     extra = dict(s.split("=", 1) for s in a.set)
 
     combos = []
@@ -156,7 +157,7 @@ def main():
         settings = ";".join(f"{k}={v}" for k, v in gucs.items())
         plan = plan_of(gucs, a, queries[0])
         RESULTS.mkdir(exist_ok=True)
-        (RESULTS / f"plan_{a.label}_{i}.txt").write_text(f"-- {settings}\n{plan}")
+        (RESULTS / f"plan_{safe_label(a.label)}_{i}.txt").write_text(f"-- {settings}\n{plan}")
         used = plan_index(plan)
         print(f"plan index: {used}", flush=True)
         if a.expect_no_index and used.startswith("items_ann"):

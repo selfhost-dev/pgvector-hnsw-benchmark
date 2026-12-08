@@ -2,7 +2,7 @@
 
 The writer inserts copies of existing vectors under tenant_id 9 (a tenant no query uses), one row at
 a time, and records each insert's latency. After the build the script deletes those rows and runs
-VACUUM, so the data set is the same as before.
+VACUUM, so the data set is the same as before. It refuses to start if tenant 9 already has rows.
 """
 
 import argparse
@@ -14,12 +14,15 @@ import time
 import numpy as np
 
 from common import WORK, append_row, connect, percentile_ms
+from safety import require_destructive_ok
+
+FIRST_ID = 2_000_000
 
 
 def writer(stop, lat, errors):
-    base = np.load(WORK / "base.npy", mmap_mode="r")
+    base = np.load(WORK / "base.npy", mmap_mode="r", allow_pickle=False)
     with connect() as conn:
-        next_id = 2_000_000
+        next_id = FIRST_ID
         while not stop.is_set():
             t0 = time.perf_counter()
             try:
@@ -37,6 +40,10 @@ def main():
     ap.add_argument("--mwm", default="8GB")
     ap.add_argument("--workers", default="2")
     a = ap.parse_args()
+    with connect() as conn:
+        require_destructive_ok(conn, "insert and then delete benchmark rows in items")
+        if conn.execute("SELECT count(*) FROM items WHERE tenant_id = 9").fetchone()[0]:
+            raise SystemExit("tenant_id 9 already has rows; this script uses tenant 9 for its own rows")
 
     stop, lat, errors = threading.Event(), [], []
     th = threading.Thread(target=writer, args=(stop, lat, errors), daemon=True)
@@ -60,7 +67,7 @@ def main():
         "first_error": errors[0] if errors else "",
     })
     with connect() as conn:
-        conn.execute("DELETE FROM items WHERE tenant_id = 9")
+        conn.execute("DELETE FROM items WHERE tenant_id = 9 AND id >= %s", (FIRST_ID,))
         conn.execute("VACUUM ANALYZE items")
 
 

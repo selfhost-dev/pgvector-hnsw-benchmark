@@ -1,16 +1,21 @@
-"""Create the items table and load work/base.npy with binary COPY. The primary key is added after the load."""
+"""Create the items table and load work/base.npy with binary COPY. The primary key is added after the load.
+
+The script drops any existing items table first, so it needs BENCH_ALLOW_DESTRUCTIVE=1.
+"""
 
 import time
 
 import numpy as np
 
 from common import DIM, WORK, append_row, connect
+from safety import require_destructive_ok
 
 
 def main():
-    base = np.load(WORK / "base.npy", mmap_mode="r")
-    tenant = np.load(WORK / "tenant.npy")
+    base = np.load(WORK / "base.npy", mmap_mode="r", allow_pickle=False)
+    tenant = np.load(WORK / "tenant.npy", allow_pickle=False)
     with connect() as conn:
+        require_destructive_ok(conn, "drop and recreate the items table")
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
     with connect() as conn:  # reconnect so the vector type is registered
         conn.execute("DROP TABLE IF EXISTS items")
