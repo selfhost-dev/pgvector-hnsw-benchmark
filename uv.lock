@@ -271,15 +271,15 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "huggingface-hub", specifier = ">=0.26" },
-    { name = "numpy", specifier = ">=2.1" },
-    { name = "pgvector", specifier = ">=0.4" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
-    { name = "pyarrow", specifier = ">=18" },
+    { name = "huggingface-hub", specifier = ">=2.6,<3" },
+    { name = "numpy", specifier = ">=2.5,<3" },
+    { name = "pgvector", specifier = ">=0.5,<0.6" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3,<4" },
+    { name = "pyarrow", specifier = ">=26,<27" },
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=8" }]
+dev = [{ name = "pytest", specifier = ">=9,<10" }]
 
 [[package]]
 name = "pluggy"

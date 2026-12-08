@@ -21,6 +21,8 @@ from huggingface_hub import snapshot_download
 from common import DIM, WORK, top_k_cosine
 
 REPO = "KShivendu/dbpedia-entities-openai-1M"
+# The dataset commit used on 7 December 2026 (last changed 2025-10-19), so the files cannot change under us.
+REVISION = "af9b8869cc2d8debbd254d77737865bb09a2067f"
 SEED = 20261207
 N_QUERIES = 1000
 TENANT_SHARES = {3: 0.005, 2: 0.05, 1: 0.50}  # the rest is tenant 4
@@ -52,7 +54,7 @@ def main():
     args = ap.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
 
-    path = snapshot_download(REPO, repo_type="dataset", local_dir=WORK / "hf", allow_patterns=["*.parquet"])
+    path = snapshot_download(REPO, repo_type="dataset", revision=REVISION, local_dir=WORK / "hf", allow_patterns=["*.parquet"])
     files, vectors = load_vectors(WORK / "hf")
     print(f"{len(files)} parquet files, vectors {vectors.shape}", flush=True)
 
@@ -72,6 +74,7 @@ def main():
     norms = np.linalg.norm(base, axis=1)
     info = {
         "dataset": REPO,
+        "revision": REVISION,
         "seed": SEED,
         "rows_loaded": int(len(base)),
         "queries": int(len(queries)),
