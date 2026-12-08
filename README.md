@@ -45,21 +45,26 @@ tests/     tests for the recall, percentile and exact top-k helpers
 On the client:
 
 ```sh
-uv sync
+uv sync --locked                          # installs the exact, hash-checked versions in uv.lock
 uv run pytest
 uv run python scripts/prepare_data.py     # downloads ~9 GB, writes work/ (about 7 GB)
-export PGHOST=<host> PGUSER=<user> PGDATABASE=postgres PGSSLMODE=prefer   # password in ~/.pgpass
+export PGHOST=<host> PGUSER=<user> PGDATABASE=<benchmark database> PGSSLMODE=require   # password in ~/.pgpass
+export BENCH_ALLOW_DESTRUCTIVE=1          # only after checking PG* points at a benchmark database
 MWM=7500MB WORKERS=2 scripts/run_all.sh load small_mwm workers default cold filters concurrently grid halfvec ivfflat
 ```
 
 `cold` must run right after a database restart. `small_instance` runs after the database is
 resized to the smaller machine.
 
-**Use a database nobody else uses.** The scripts drop and create indexes on `items`, insert and
-delete rows, and change settings for the role.
+**Use a database nobody else uses.** The scripts drop and recreate the `items` table, drop and create
+the indexes `items_ann` and `items_ann_partial`, and insert and delete rows. Each script prints the
+database, user and server it is connected to, and refuses to drop or delete anything unless
+`BENCH_ALLOW_DESTRUCTIVE=1` is set. `sql/ef_search_settings.sql` changes database and role settings
+only inside a transaction that it rolls back.
 
-**TLS was off.** The test database had TLS turned off, and the client connected with
-`sslmode=prefer`. Use `sslmode=require` or stricter for anything that crosses a network you
+**TLS was off on the test day.** The test database had TLS turned off, and the client connected
+with `sslmode=prefer`, which falls back to plain text without telling you. Do not copy that: use
+`sslmode=require`, or `verify-full` with `PGSSLROOTCERT`, for anything that crosses a network you
 don't control.
 
 ## How each number was taken
@@ -95,3 +100,16 @@ don't control.
   `shared_buffers` stayed 4 GB and `effective_cache_size` 12 GB on the 8 GB machine.
 - **Recall at 8 clients** is not computed again: the rows are the same queries as the 1-client run
   with the same settings, so `recall_at_10` is empty for them.
+- **Changes after the run.** The scripts were hardened after the 7 December 2026 run, without
+  changing what they measure: SQL is built with `psycopg.sql`, `build_index.py --where` became
+  `--partial-tenant`, destructive steps need `BENCH_ALLOW_DESTRUCTIVE=1`, and the settings demo
+  rolls back its `ALTER DATABASE` / `ALTER ROLE` step. `results/ef_search_settings.log` is the output
+  of the earlier version, which applied and then reset those settings.
+
+## Dependencies
+
+`uv.lock` pins every package with its hash, all from PyPI. `huggingface-hub` 2.x downloads through
+`httpx2` and `httpcore2` (from the [pydantic/httpx2](https://github.com/pydantic/httpx2) project) and
+`hf-xet` (from [huggingface/xet-core](https://github.com/huggingface/xet-core)); `httpx2-jsfetch` is
+only installed on emscripten. The dataset is pinned to the commit used on the test day
+(`af9b8869cc2d8debbd254d77737865bb09a2067f`).
